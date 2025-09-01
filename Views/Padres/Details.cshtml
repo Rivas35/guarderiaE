@@ -1,0 +1,40 @@
+﻿@model guarderia.Models.Entidades.PadreModel
+
+@{
+    ViewData["Title"] = "Detalles del Padre";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Detalles del Padre</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <dl class="row">
+            <dt class="col-sm-4">Nombre</dt>
+            <dd class="col-sm-8">@Model.Nombre</dd>
+
+            <dt class="col-sm-4">Apellido</dt>
+            <dd class="col-sm-8">@Model.Apellido</dd>
+
+            <dt class="col-sm-4">Teléfono</dt>
+            <dd class="col-sm-8">@Model.Telefono</dd>
+
+            <dt class="col-sm-4">Email</dt>
+            <dd class="col-sm-8">@Model.Email</dd>
+
+            <dt class="col-sm-4">Activo</dt>
+            <dd class="col-sm-8">@(!Model.isDelete ? "Sí" : "No")</dd>
+
+            <dt class="col-sm-4">Creado</dt>
+            <dd class="col-sm-8">@Model.Create_At.ToString("yyyy-MM-dd HH:mm")</dd>
+
+            <dt class="col-sm-4">Actualizado</dt>
+            <dd class="col-sm-8">@Model.Update_At.ToString("yyyy-MM-dd HH:mm")</dd>
+        </dl>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Editar</a>
+    <a asp-action="Index" class="btn btn-secondary">Volver</a>
+</div>

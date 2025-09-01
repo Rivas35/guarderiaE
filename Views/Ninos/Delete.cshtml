@@ -1,0 +1,32 @@
+﻿@model guarderia.Models.Entidades.NinoModel
+
+<h1>Eliminar Niño</h1>
+
+<h3>¿Está seguro de que desea eliminar este niño?</h3>
+
+<div>
+    <dl class="row">
+        <dt class="col-sm-2">Nombre</dt>
+        <dd class="col-sm-10">@Model.Nombre</dd>
+
+        <dt class="col-sm-2">Apellido</dt>
+        <dd class="col-sm-10">@Model.Apellido</dd>
+
+        <dt class="col-sm-2">Fecha de Nacimiento</dt>
+        <dd class="col-sm-10">@Model.Fecha_Nacimiento.ToString("yyyy-MM-dd")</dd>
+
+        <dt class="col-sm-2">Alergias</dt>
+        <dd class="col-sm-10">@Model.Alergias</dd>
+
+        <dt class="col-sm-2">Padre</dt>
+        <dd class="col-sm-10">@Model.PadreModel?.NombreCompleto</dd>
+    </dl>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="Eliminar" class="btn btn-danger" />
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>
+
+

@@ -1,0 +1,43 @@
+﻿@model IEnumerable<guarderia.Models.Entidades.NinoModel>
+
+@{
+    ViewData["Title"] = "Niños";
+}
+
+<h1>Lista de Niños</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Crear Niño</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>Fecha de Nacimiento</th>
+            <th>Alergias</th>
+            <th>Padre</th>
+            <th>Activo</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Nombre</td>
+                <td>@item.Apellido</td>
+                <td>@item.Fecha_Nacimiento.ToString("yyyy-MM-dd")</td>
+                <td>@item.Alergias</td>
+                <td>@item.PadreModel?.NombreCompleto</td>
+                <td>@(!item.isDelete ? "Sí" : "No")</td>
+                <td>
+                   
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Editar</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

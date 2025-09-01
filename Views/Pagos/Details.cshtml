@@ -1,0 +1,32 @@
+﻿@model guarderia.Models.Entidades.PagoModel
+
+@{
+    ViewData["Title"] = "Details Pago";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Details Pago</h1>
+
+<div>
+    <h4>PagoModel</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.Monto)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Monto)</dd>
+
+        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.FechaPago)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.FechaPago)</dd>
+
+        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.MetodoPago)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.MetodoPago)</dd>
+
+        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.isDelete)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.isDelete)</dd>
+    </dl>
+</div>
+
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a> |
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</div>
+

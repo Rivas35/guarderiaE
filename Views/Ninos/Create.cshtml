@@ -1,0 +1,57 @@
+﻿@model guarderia.Models.Entidades.NinoModel
+
+<h1>Crear Niño</h1>
+
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="form-group">
+        <label asp-for="Nombre"></label>
+        <input asp-for="Nombre" class="form-control" />
+        <span asp-validation-for="Nombre" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Apellido"></label>
+        <input asp-for="Apellido" class="form-control" />
+        <span asp-validation-for="Apellido" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Fecha_Nacimiento"></label>
+        <input asp-for="Fecha_Nacimiento" type="date" class="form-control" />
+        <span asp-validation-for="Fecha_Nacimiento" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Alergias"></label>
+        <input asp-for="Alergias" class="form-control" />
+        <span asp-validation-for="Alergias" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="PadreModelId">Padre</label>
+        <select asp-for="PadreModelId" class="form-control"
+                asp-items="ViewBag.Padres as SelectList ?? new SelectList(Enumerable.Empty<SelectListItem>())">
+            <option value="">-- Seleccione un padre --</option>
+        </select>
+        <span asp-validation-for="PadreModelId" class="text-danger"></span>
+    </div>
+
+    <div class="form-check">
+        <input asp-for="isDelete" class="form-check-input" />
+        <label asp-for="isDelete">Activo</label>
+    </div>
+
+    <div class="form-group mt-2">
+        <input type="submit" value="Crear" class="btn btn-primary" />
+        <a asp-action="Index" class="btn btn-secondary">Volver</a>
+    </div>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+

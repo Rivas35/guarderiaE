@@ -1,0 +1,84 @@
+﻿@model guarderia.Models.Entidades.AsignacionModel
+
+@{
+    ViewData["Title"] = "Crear Asignación";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="form-container">
+    <h2>Registro de Asignación</h2>
+
+    <div id="imprimir">
+        <!-- Selección de niño -->
+        <table class="table-responsive table-bordered">
+            <tr>
+                <td>
+                    <div class="form-group">
+                        <label asp-for="NinoModelId" class="control-label"></label>
+                        <select asp-for="NinoModelId" class="form-control" asp-items="ViewBag.NinoModelId" onchange="unNino()">
+                            <option value="">Seleccione un Niño</option>
+                        </select>
+                    </div>
+                </td>
+                <td>
+                    <div class="form-group">
+                        <label for="FechaAsignacion">Fecha de Asignación:</label>
+                        <input type="date" id="FechaAsignacion" name="FechaAsignacion" class="form-control" required>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <div class="form-group">
+                        <label for="CodigoNino">Código Niño</label>
+                        <input type="text" id="CodigoNino" name="CodigoNino" class="form-control" disabled>
+                    </div>
+                </td>
+                <td>
+                    <div class="form-group">
+                        <label for="Edad">Edad</label>
+                        <input type="text" id="Edad" name="Edad" class="form-control" disabled>
+                    </div>
+                </td>
+            </tr>
+        </table>
+
+        <!-- Selección de cuidador -->
+        <div class="form-group">
+            <label asp-for="CuidadorModelId" class="control-label"></label>
+            <select asp-for="CuidadorModelId" class="form-control" asp-items="ViewBag.CuidadorModelId" onchange="unCuidador()">
+                <option value="">Seleccione un Cuidador</option>
+            </select>
+        </div>
+
+        <!-- Campos de creación y actualización -->
+        <div class="form-group">
+            <label asp-for="Create_At" class="control-label"></label>
+            <input asp-for="Create_At" class="form-control" />
+        </div>
+        <div class="form-group">
+            <label asp-for="Update_At" class="control-label"></label>
+            <input asp-for="Update_At" class="form-control" />
+        </div>
+        <div class="form-group form-check">
+            <label class="form-check-label">
+                <input class="form-check-input" asp-for="isDelete" /> @Html.DisplayNameFor(model => model.isDelete)
+            </label>
+        </div>
+
+        <!-- Botón de enviar -->
+        <div class="form-group">
+            <button type="submit" class="btn-submit">Guardar Asignación</button>
+        </div>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
